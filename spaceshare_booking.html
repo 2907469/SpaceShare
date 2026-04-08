@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бронирование — SpaceShare</title>
+
+<style>
+:root {
+  --navy:#0f1923; --navy-mid:#162030; --navy-card:#192535;
+  --gold:#c9a84c; --gold-lt:#e2c97e; --gold-dim:rgba(201,168,76,.15);
+  --cream:#f5f0e8; --muted:rgba(245,240,232,.42); --border:rgba(201,168,76,.22);
+  --err:#d9534f; --ok:#5cb85c;
+  --FD:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif; --FB:'Trebuchet MS','Gill Sans',Calibri,sans-serif;
+  --r:10px; --rs:6px; --sh:0 20px 60px rgba(0,0,0,.55); --tr:.3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--FB);background:var(--navy);color:var(--cream);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;object-fit:cover}
+button,input,select,textarea{font-family:inherit;font-size:inherit;outline:none;border:none}
+button{cursor:pointer;background:none}
+textarea{resize:vertical}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(15,25,35,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.hdr-in{display:flex;align-items:center;height:70px;gap:32px}
+.logo{font-family:var(--FD);font-size:1.75rem;font-weight:600;letter-spacing:1px;flex-shrink:0}
+.logo span{color:var(--gold);font-style:italic}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:7px 18px;border-radius:100px;font-size:.8rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);transition:color var(--tr),border-color var(--tr),background var(--tr);border:1px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--border)}
+.nav a.on{color:var(--gold);border-color:var(--border);background:var(--gold-dim)}
+.burger{display:none;flex-direction:column;gap:5px;padding:4px;margin-left:auto}
+.burger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px}
+
+/* BOOKING HERO */
+.bhero{position:relative;overflow:hidden;padding:100px 0 60px}
+.bhero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1400&q=80') center/cover}
+.bhero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,28,.88) 0%,rgba(10,18,28,.97) 100%)}
+.bhero-ct{position:relative;z-index:1;text-align:center}
+.sec-eye{display:block;font-size:.7rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.bhero-ct h1{font-family:var(--FD);font-size:clamp(2.5rem,5vw,4rem);font-weight:300;line-height:1.1}
+.bhero-ct h1 em{font-style:italic;color:var(--gold)}
+
+/* BOOKING LAYOUT */
+.bpage{padding:56px 0 100px}
+.blay{display:grid;grid-template-columns:380px 1fr;gap:44px;align-items:start}
+
+/* SPACE SIDEBAR */
+.scard{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;position:sticky;top:90px}
+.scard-img{height:240px;background-size:cover;background-position:center;background-color:var(--navy-mid)}
+.scard-body{padding:22px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.scard-tag{font-size:.7rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:2px}
+.scard-name{font-family:var(--FD);font-size:1.5rem;font-weight:600;line-height:1.2}
+.scard-addr{font-size:.82rem;color:var(--muted)}
+.scard-meta{display:flex;gap:16px;font-size:.82rem;color:var(--muted)}
+.scard-desc{font-size:.84rem;color:var(--muted);line-height:1.7}
+
+/* CALENDAR */
+.avail{padding:22px}
+.avail h3{font-family:var(--FD);font-size:1.1rem;font-weight:600;color:var(--gold-lt);margin-bottom:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:12px}
+.cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:.77rem;cursor:pointer;transition:all var(--tr)}
+.cd-hdr{font-weight:600;color:var(--gold);cursor:default;font-size:.68rem;text-transform:uppercase}
+.cd-free{background:rgba(92,184,92,.12);color:#7ecb7e}
+.cd-free:hover{background:rgba(92,184,92,.25)}
+.cd-busy{background:rgba(217,83,79,.12);color:#d9534f;cursor:not-allowed}
+.cd-sel{background:var(--gold);color:var(--navy);font-weight:700}
+.cd-empty{background:transparent;cursor:default}
+.cal-legend{display:flex;gap:14px;font-size:.72rem;color:var(--muted);align-items:center;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
+.dot-f{background:#5cb85c}.dot-b{background:#d9534f}.dot-s{background:var(--gold)}
+
+/* FORM */
+.form-title{font-family:var(--FD);font-size:2.4rem;font-weight:300;letter-spacing:-.5px;margin-bottom:36px;line-height:1.15}
+.form-title em{font-style:italic;color:var(--gold)}
+.bform{display:flex;flex-direction:column;gap:28px}
+.fs{border:1px solid var(--border);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:18px;background:var(--navy-card)}
+.fs legend{font-family:var(--FD);font-size:1.05rem;font-weight:600;padding:0 10px;color:var(--gold);letter-spacing:.5px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld label{font-size:.7rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.fld input,.fld select,.fld textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--rs);padding:12px 16px;color:var(--cream);transition:border-color var(--tr),background var(--tr),box-shadow var(--tr);width:100%}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.05);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.fld input.bad,.fld select.bad{border-color:#d9534f}
+.ferr{font-size:.72rem;color:#d9534f;min-height:16px}
+.fld input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.6) sepia(1) saturate(3) hue-rotate(5deg)}
+select option{background:var(--navy-mid)}
+.fld-check{flex-direction:row;align-items:flex-start;flex-wrap:wrap}
+.chk-lbl{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.88rem}
+.chk-lbl input{width:18px;height:18px;accent-color:var(--gold);cursor:pointer;flex-shrink:0;border:none}
+.chk-lbl a{color:var(--gold);text-decoration:underline}
+
+/* PRICE SUMMARY */
+.price-box{background:linear-gradient(135deg,var(--navy-card),rgba(201,168,76,.04));border:1px solid var(--border);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.pr-row{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted)}
+.pr-total{padding-top:14px;border-top:1px solid var(--border);font-size:1rem;color:var(--cream)}
+.pr-total strong{font-family:var(--FD);font-size:1.7rem;color:var(--gold)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 32px;font-size:.8rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;border-radius:var(--rs);transition:all var(--tr);white-space:nowrap;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.4)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold);background:transparent}
+.btn-outline:hover{background:var(--gold-dim);transform:translateY(-2px)}
+.btn-full{width:100%}
+
+/* SUCCESS */
+.success-box{text-align:center;padding:48px 28px;border:1px solid rgba(92,184,92,.25);border-radius:var(--r);background:rgba(92,184,92,.04);display:none;flex-direction:column;align-items:center;gap:14px}
+.success-box.show{display:flex}
+.success-ico{width:64px;height:64px;background:#5cb85c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;margin:0 auto}
+.success-box h3{font-family:var(--FD);font-size:1.7rem;font-weight:600}
+.success-box p{color:var(--muted);font-size:.9rem;max-width:400px}
+
+/* FOOTER */
+.ftr{background:#070d14;border-top:1px solid var(--border);padding:36px 0}
+.ftr-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
+.ftr-copy{font-size:.78rem;color:var(--muted);text-align:center}
+.ftr-links{display:flex;gap:20px;justify-content:flex-end}
+.ftr-links a{font-size:.78rem;color:var(--muted);transition:color var(--tr)}
+.ftr-links a:hover{color:var(--gold)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1024px){.blay{grid-template-columns:1fr}.scard{position:static}}
+@media(max-width:768px){.nav{display:none}.burger{display:flex}.nav.open{display:flex;flex-direction:column;position:fixed;inset:70px 0 0 0;background:rgba(8,14,22,.98);padding:36px 24px;gap:8px;z-index:199}.nav.open a{font-size:1.1rem;padding:14px 18px}.frow{grid-template-columns:1fr}}
+@media(max-width:480px){.form-title{font-size:1.9rem}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="spaceshare_index.html" class="logo">Space<span>Share</span></a>
+    <nav class="nav" id="nav">
+      <a href="spaceshare_index.html">Каталог</a>
+      <a href="spaceshare_booking.html" class="on">Бронирование</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- BOOKING HERO -->
+<section class="bhero">
+  <div class="bhero-bg"></div>
+  <div class="bhero-ov"></div>
+  <div class="wrap bhero-ct">
+    <span class="sec-eye">SpaceShare</span>
+    <h1>Оформить<br><em>бронирование</em></h1>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="bpage">
+  <div class="wrap">
+    <div class="blay">
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="scard">
+          <div class="scard-img" id="scImg"></div>
+          <div class="scard-body">
+            <span class="scard-tag" id="scType">Выберите помещение</span>
+            <h2 class="scard-name" id="scName">Откройте каталог и выберите пространство</h2>
+            <p class="scard-addr" id="scAddr">—</p>
+            <div class="scard-meta">
+              <span id="scCap">👥 —</span>
+              <span id="scPrice">💰 —</span>
+            </div>
+            <p class="scard-desc" id="scDesc">Перейдите в каталог, чтобы выбрать помещение.</p>
+          </div>
+          <div class="avail">
+            <h3>Доступность в апреле</h3>
+            <div class="cal" id="cal"></div>
+            <div class="cal-legend">
+              <span class="dot dot-f"></span>Свободно
+              <span class="dot dot-b"></span>Занято
+              <span class="dot dot-s"></span>Выбрано
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- FORM -->
+      <section>
+        <h2 class="form-title">Оформить<br><em>бронирование</em></h2>
+        <form class="bform" id="bForm" novalidate>
+
+          <fieldset class="fs">
+            <legend>Личные данные</legend>
+            <div class="fld">
+              <label for="bName">Имя и фамилия *</label>
+              <input type="text" id="bName" placeholder="Иван Иванов">
+              <span class="ferr" id="bNameErr"></span>
+            </div>
+            <div class="fld">
+              <label for="bEmail">Email *</label>
+              <input type="email" id="bEmail" placeholder="ivan@email.com">
+              <span class="ferr" id="bEmailErr"></span>
+            </div>
+            <div class="fld">
+              <label for="bPhone">Телефон *</label>
+              <input type="tel" id="bPhone" placeholder="+375 29 000-00-00">
+              <span class="ferr" id="bPhoneErr"></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend>Детали бронирования</legend>
+            <div class="frow">
+              <div class="fld">
+                <label for="bFrom">Дата заезда *</label>
+                <input type="date" id="bFrom">
+                <span class="ferr" id="bFromErr"></span>
+              </div>
+              <div class="fld">
+                <label for="bTo">Дата выезда *</label>
+                <input type="date" id="bTo">
+                <span class="ferr" id="bToErr"></span>
+              </div>
+            </div>
+            <div class="fld">
+              <label for="bGuests">Количество гостей *</label>
+              <input type="number" id="bGuests" min="1" max="500" placeholder="1">
+              <span class="ferr" id="bGuestsErr"></span>
+            </div>
+            <div class="fld">
+              <label for="bEvent">Тип мероприятия</label>
+              <select id="bEvent">
+                <option value="">Выберите тип…</option>
+                <option>Конференция</option><option>Вечеринка</option>
+                <option>Свадьба</option><option>Фотосъёмка</option>
+                <option>Воркшоп</option><option>Другое</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="bComment">Комментарий</label>
+              <textarea id="bComment" rows="3" placeholder="Пожелания, вопросы…"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- PRICE -->
+          <div class="price-box">
+            <div class="pr-row"><span>Стоимость за сутки</span><strong id="ppd">—</strong></div>
+            <div class="pr-row"><span>Количество дней</span><strong id="pdays">—</strong></div>
+            <div class="pr-row pr-total"><span>Итого к оплате</span><strong id="ptotal">—</strong></div>
+          </div>
+
+          <div class="fld fld-check">
+            <label class="chk-lbl">
+              <input type="checkbox" id="bAgree">
+              <span>Принимаю <a href="#">условия аренды</a> и политику конфиденциальности</span>
+            </label>
+            <span class="ferr" id="bAgreeErr"></span>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-full">Подтвердить бронирование</button>
+
+          <div class="success-box" id="successBox">
+            <div class="success-ico">✓</div>
+            <h3>Бронирование отправлено!</h3>
+            <p id="successTxt"></p>
+            <button class="btn btn-outline" onclick="location.reload()">Новое бронирование</button>
+          </div>
+
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <span class="logo">Space<span>Share</span></span>
+    <p class="ftr-copy">© 2026 SpaceShare. Все права защищены.</p>
+    <nav class="ftr-links">
+      <a href="#">Условия</a><a href="#">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// ══ DATA ══
+const SPACES = [
+  { id:1, name:'Лофт «Кирпич»',         type:'loft',       addr:'Минск, ул. Фабричная, 22',     cap:80,  price:350, photo:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80', busy:['2026-04-03','2026-04-04','2026-04-10'] },
+  { id:2, name:'Конференц-зал «Альфа»', type:'conference', addr:'Минск, пр. Независимости, 58', cap:40,  price:180, photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80', busy:['2026-04-07','2026-04-08'] },
+  { id:3, name:'Фотостудия «Свет»',     type:'studio',     addr:'Минск, ул. Немига, 5',         cap:10,  price:120, photo:'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&q=80', busy:['2026-04-09','2026-04-17'] },
+  { id:4, name:'Терраса «Небо»',        type:'outdoor',    addr:'Минск, ул. Зыбицкая, 10',      cap:120, price:280, photo:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80', busy:['2026-04-05','2026-04-12'] },
+  { id:5, name:'Арт-пространство «Холст»',type:'loft',    addr:'Минск, ул. Октябрьская, 16',   cap:60,  price:220, photo:'https://images.unsplash.com/photo-1460317442991-0ec209397118?w=800&q=80', busy:['2026-04-01','2026-04-11'] },
+  { id:6, name:'Зал «Панорама»',        type:'conference', addr:'Минск, пр. Победителей, 84',   cap:200, price:500, photo:'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=800&q=80', busy:['2026-04-13','2026-04-14'] },
+];
+const TL = {loft:'Лофт',conference:'Конференц-зал',studio:'Студия',outdoor:'Открытое'};
+
+// ══ LOAD SPACE ══
+let curSpace = null;
+(function(){
+  const id = parseInt(new URLSearchParams(location.search).get('id'));
+  curSpace = SPACES.find(s=>s.id===id) || null;
+  if (!curSpace) { renderCal([]); return; }
+  document.getElementById('scImg').style.cssText = `height:240px;background-image:url('${curSpace.photo}');background-size:cover;background-position:center`;
+  document.getElementById('scType').textContent   = TL[curSpace.type];
+  document.getElementById('scName').textContent   = curSpace.name;
+  document.getElementById('scAddr').textContent   = '📍 ' + curSpace.addr;
+  document.getElementById('scCap').textContent    = '👥 до ' + curSpace.cap + ' чел.';
+  document.getElementById('scPrice').textContent  = '💰 ' + curSpace.price + ' BYN/сутки';
+  document.getElementById('scDesc').textContent   = 'Забронируйте это пространство, заполнив форму справа.';
+  document.title = curSpace.name + ' — SpaceShare';
+  renderCal(curSpace.busy || []);
+})();
+
+// ══ CALENDAR ══
+let selDate = null;
+function renderCal(busy){
+  const el = document.getElementById('cal');
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const first = new Date(y,m,1).getDay(), dim = new Date(y,m+1,0).getDate();
+  const off = first===0?6:first-1;
+  const days = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  let h = days.map(d=>`<div class="cd cd-hdr">${d}</div>`).join('');
+  for(let i=0;i<off;i++) h+=`<div class="cd cd-empty"></div>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const past=new Date(ds)<now, b=busy.includes(ds), sel=selDate===ds;
+    const cls = past||b ? 'cd cd-busy' : sel ? 'cd cd-sel' : 'cd cd-free';
+    const click = (!past&&!b) ? `data-date="${ds}" tabindex="0"` : '';
+    h+=`<div class="${cls}" ${click}>${d}</div>`;
+  }
+  el.innerHTML = h;
+  el.querySelectorAll('[data-date]').forEach(c=>{
+    c.addEventListener('click',()=>{
+      selDate = c.dataset.date;
+      const df = document.getElementById('bFrom');
+      if(df){ df.value=selDate; updatePrice(); }
+      renderCal(busy);
+    });
+  });
+}
+
+// ══ PRICE CALC ══
+function updatePrice(){
+  if(!curSpace) return;
+  const f=document.getElementById('bFrom').value, t=document.getElementById('bTo').value;
+  if(!f||!t){ ['ppd','pdays','ptotal'].forEach(id=>document.getElementById(id).textContent='—'); return; }
+  const days = Math.round((new Date(t)-new Date(f))/(86400000));
+  if(days<=0){ document.getElementById('ptotal').textContent='—'; return; }
+  document.getElementById('ppd').textContent   = curSpace.price + ' BYN';
+  document.getElementById('pdays').textContent = days;
+  document.getElementById('ptotal').textContent= (days*curSpace.price) + ' BYN';
+}
+['bFrom','bTo'].forEach(id=>document.getElementById(id)?.addEventListener('change',updatePrice));
+
+// ══ VALIDATION ══
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) }
+function isPhone(v){ return /^\+?[\d\s\-(]{7,}$/.test(v) }
+function isDateOk(v){ if(!v) return false; const d=new Date(v),t=new Date(); t.setHours(0,0,0,0); return d>=t; }
+function isRangeOk(f,t){ return f&&t&&new Date(t)>new Date(f) }
+
+function setE(id,eid,msg){
+  const el=document.getElementById(id), er=document.getElementById(eid);
+  if(msg){ el&&el.classList.add('bad'); er&&(er.textContent=msg); }
+  else   { el&&el.classList.remove('bad'); er&&(er.textContent=''); }
+}
+
+// ══ FORM SUBMIT ══
+document.getElementById('bForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name   = document.getElementById('bName').value;
+  const email  = document.getElementById('bEmail').value;
+  const phone  = document.getElementById('bPhone').value;
+  const dfrom  = document.getElementById('bFrom').value;
+  const dto    = document.getElementById('bTo').value;
+  const guests = document.getElementById('bGuests').value;
+  const agree  = document.getElementById('bAgree').checked;
+  let ok = true;
+
+  setE('bName', 'bNameErr',   !name.trim()       ? 'Введите имя' : '');
+  setE('bEmail','bEmailErr',  !isEmail(email)     ? 'Введите корректный email' : '');
+  setE('bPhone','bPhoneErr',  !isPhone(phone)     ? 'Введите корректный телефон' : '');
+  setE('bFrom', 'bFromErr',   !isDateOk(dfrom)    ? 'Выберите дату не ранее сегодня' : '');
+  setE('bTo',   'bToErr',     !isRangeOk(dfrom,dto)?'Дата выезда должна быть позже заезда' : '');
+  setE('bGuests','bGuestsErr',!guests||guests<1   ? 'Укажите количество гостей' : '');
+
+  const agreeErr = document.getElementById('bAgreeErr');
+  if(!agree){ agreeErr.textContent='Необходимо принять условия'; ok=false; }
+  else agreeErr.textContent='';
+
+  ['bName','bEmail','bPhone','bFrom','bTo','bGuests'].forEach(id=>{
+    if(document.getElementById(id+'Err')?.textContent) ok=false;
+  });
+  if(!ok) return;
+
+  // Save
+  const data = { spaceName:curSpace?.name||'—', name, email, phone, dfrom, dto, guests, total:document.getElementById('ptotal').textContent, ts:Date.now() };
+  const saved = JSON.parse(localStorage.getItem('ss_bookings')||'[]');
+  saved.push(data); localStorage.setItem('ss_bookings',JSON.stringify(saved));
+
+  // Show success
+  document.getElementById('successTxt').textContent = `${name}, ваше бронирование «${data.spaceName}» с ${dfrom} по ${dto} принято. Итого: ${data.total}.`;
+  document.getElementById('bForm').querySelectorAll('fieldset,.price-box,.fld-check,.btn-full').forEach(el=>el.style.display='none');
+  document.getElementById('successBox').classList.add('show');
+});
+
+// ══ BURGER ══
+document.getElementById('burger').addEventListener('click',()=>{
+  document.getElementById('nav').classList.toggle('open');
+});
+
+// Min dates
+document.querySelectorAll('input[type="date"]').forEach(el=>{
+  el.min = new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирование — SpaceShare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header scrolled" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Space<span>Share</span></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Каталог</a>
+        <a href="booking.html" class="nav__link active">Бронирование</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <div class="booking-hero">
+    <div class="booking-hero__bg" role="img" aria-label="Панорамный вид зала"></div>
+    <div class="container booking-hero__content">
+      <p class="booking-hero__eyebrow">Ваше мероприятие</p>
+      <h1 class="booking-hero__title">Бронирование<br><em>пространства</em></h1>
+    </div>
+  </div>
+
+  <main class="booking-page">
+    <div class="container">
+      <div class="booking-layout">
+
+        <!-- LEFT SIDEBAR: space info + calendar -->
+        <aside aria-label="Информация о помещении">
+          <div class="space-card" id="spaceCard">
+            <div class="space-card__img" id="spaceImg"
+                 style="background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80')"
+                 role="img" aria-label="Фото помещения"></div>
+            <div class="space-card__body">
+              <span class="space-card__tag" id="spaceType">Помещение</span>
+              <h2 class="space-card__name" id="spaceName">Выберите помещение в каталоге</h2>
+              <p class="space-card__addr" id="spaceAddr">—</p>
+              <div class="space-card__meta">
+                <span id="spaceCapacity">👥 —</span>
+                <span id="spacePrice">💰 —</span>
+              </div>
+              <p class="space-card__desc" id="spaceDesc"></p>
+            </div>
+
+            <div class="availability">
+              <h3>Доступность на месяц</h3>
+              <div class="calendar" id="calendar" role="grid" aria-label="Календарь доступности"></div>
+              <div class="calendar__legend" aria-label="Легенда календаря">
+                <span><span class="dot dot--free" aria-hidden="true"></span>Свободно</span>
+                <span><span class="dot dot--busy" aria-hidden="true"></span>Занято</span>
+                <span><span class="dot dot--selected" aria-hidden="true"></span>Выбрано</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT: booking form -->
+        <section aria-labelledby="bookingFormTitle">
+          <div class="booking-form-wrap__title" id="bookingFormTitle">
+            Оформить <em>бронь</em>
+          </div>
+          <p class="booking-form-wrap__sub">Заполните форму — мы подтвердим заявку в течение 30 минут</p>
+
+          <form class="booking-form" id="bookingForm" novalidate>
+
+            <fieldset class="fieldset">
+              <legend>Личные данные</legend>
+              <div class="field">
+                <label for="bName">Имя и фамилия <span aria-hidden="true">*</span></label>
+                <input type="text" id="bName" name="name" placeholder="Иван Иванов"
+                       aria-required="true" aria-describedby="bNameError">
+                <span class="field__error" id="bNameError" role="alert"></span>
+              </div>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="bEmail">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="bEmail" name="email" placeholder="ivan@email.com"
+                         aria-required="true" aria-describedby="bEmailError">
+                  <span class="field__error" id="bEmailError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="bPhone">Телефон <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="bPhone" name="phone" placeholder="+375 29 000-00-00"
+                         aria-required="true" aria-describedby="bPhoneError">
+                  <span class="field__error" id="bPhoneError" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>Детали бронирования</legend>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="bDateFrom">Дата заезда <span aria-hidden="true">*</span></label>
+                  <input type="date" id="bDateFrom" name="dateFrom"
+                         aria-required="true" aria-describedby="bDateFromError">
+                  <span class="field__error" id="bDateFromError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="bDateTo">Дата выезда <span aria-hidden="true">*</span></label>
+                  <input type="date" id="bDateTo" name="dateTo"
+                         aria-required="true" aria-describedby="bDateToError">
+                  <span class="field__error" id="bDateToError" role="alert"></span>
+                </div>
+              </div>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="bGuests">Количество гостей <span aria-hidden="true">*</span></label>
+                  <input type="number" id="bGuests" name="guests" min="1" max="500" placeholder="1"
+                         aria-required="true" aria-describedby="bGuestsError">
+                  <span class="field__error" id="bGuestsError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="bEvent">Тип мероприятия</label>
+                  <select id="bEvent" name="eventType">
+                    <option value="">Выберите тип…</option>
+                    <option value="conference">Конференция</option>
+                    <option value="party">Вечеринка</option>
+                    <option value="wedding">Свадьба</option>
+                    <option value="photoshoot">Фотосъёмка</option>
+                    <option value="workshop">Воркшоп</option>
+                    <option value="other">Другое</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bComment">Комментарий</label>
+                <textarea id="bComment" name="comment" rows="3" placeholder="Пожелания, вопросы, особые требования…"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- Price summary -->
+            <div class="price-summary" id="priceSummary" aria-live="polite" aria-label="Стоимость бронирования">
+              <p class="price-summary__label">Стоимость</p>
+              <div class="price-summary__row">
+                <span>Стоимость за сутки</span>
+                <strong id="pricePerDay">—</strong>
+              </div>
+              <div class="price-summary__row">
+                <span>Количество дней</span>
+                <strong id="priceDays">—</strong>
+              </div>
+              <div class="price-summary__row price-summary__total">
+                <span>Итого к оплате</span>
+                <strong id="priceTotal">—</strong>
+              </div>
+            </div>
+
+            <fieldset class="fieldset" style="padding-bottom:0; border-bottom:none;">
+              <legend style="display:none">Подтверждение</legend>
+              <div class="field field--checkbox">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="bAgree" name="agree"
+                         aria-required="true" aria-describedby="bAgreeError">
+                  <span>Я принимаю <a href="#">условия аренды</a> и политику конфиденциальности</span>
+                </label>
+                <span class="field__error" id="bAgreeError" role="alert"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full" style="margin-top:8px;">
+                Подтвердить бронирование
+              </button>
+            </fieldset>
+
+            <!-- Success state -->
+            <div class="booking-success" id="bookingSuccess" style="display:none" role="status" aria-live="polite">
+              <div class="booking-success__icon" aria-hidden="true">✓</div>
+              <h3>Бронирование принято</h3>
+              <p id="bookingSummaryText"></p>
+              <button class="btn btn--outline" onclick="resetBooking()">Новое бронирование</button>
+            </div>
+
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo">Space<span>Share</span></span>
+      <p>© 2026 SpaceShare. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 0);
+    });
+    document.getElementById('header').classList.add('scrolled');
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceShare — Аренда пространств</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Space<span>Share</span></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link active">Каталог</a>
+        <a href="booking.html" class="nav__link">Бронирование</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__img" role="img" aria-label="Элегантный банкетный зал"></div>
+    <div class="container hero__content">
+      <p class="hero__eyebrow">Пространства для событий</p>
+      <h1 class="hero__title" id="heroTitle">
+        Найди<br><em>идеальное</em><br>место
+      </h1>
+      <p class="hero__sub">Лофты, студии, конференц-залы и открытые площадки — для мероприятий, которые запоминаются</p>
+
+      <form class="search-form" id="searchForm" novalidate aria-label="Поиск помещений">
+        <div class="search-form__row">
+          <div class="field">
+            <label for="city">Город</label>
+            <input type="text" id="city" name="city" placeholder="Минск, Москва…" autocomplete="off">
+            <span class="field__error" id="cityError" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date">
+            <span class="field__error" id="dateError" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="guests">Гостей</label>
+            <input type="number" id="guests" name="guests" min="1" max="500" placeholder="50">
+            <span class="field__error" id="guestsError" role="alert"></span>
+          </div>
+          <button type="submit" class="btn btn--primary">Найти</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" aria-label="Преимущества">
+    <div class="features__grid">
+      <div class="feature">
+        <div class="feature__icon" aria-hidden="true">◈</div>
+        <h3 class="feature__title">Уникальные пространства</h3>
+        <p class="feature__text">Каждая площадка — это история. Отбираем только локации с характером и атмосферой.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon" aria-hidden="true">◇</div>
+        <h3 class="feature__title">Мгновенное бронирование</h3>
+        <p class="feature__text">Проверяйте доступность в реальном времени и бронируйте без лишних звонков.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon" aria-hidden="true">◉</div>
+        <h3 class="feature__title">Поддержка 24/7</h3>
+        <p class="feature__text">Наша команда сопровождает вас от выбора площадки до финала мероприятия.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+    <div class="container">
+      <div class="section-eyebrow" id="catalogTitle">Наши пространства</div>
+      <div class="filters">
+        <div class="filters__row" role="group" aria-label="Фильтры">
+          <button class="filter-btn active" data-type="all">Все</button>
+          <button class="filter-btn" data-type="loft">Лофт</button>
+          <button class="filter-btn" data-type="conference">Конференц-зал</button>
+          <button class="filter-btn" data-type="studio">Студия</button>
+          <button class="filter-btn" data-type="outdoor">Открытое</button>
+        </div>
+        <div class="sort-row">
+          <label for="sortSelect">Сортировать:</label>
+          <select id="sortSelect">
+            <option value="price-asc">Цена ↑</option>
+            <option value="price-desc">Цена ↓</option>
+            <option value="capacity">По вместимости</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog__grid" id="catalogGrid" role="list"></div>
+      <p class="catalog__empty" id="catalogEmpty" style="display:none" aria-live="polite">Ничего не найдено — попробуйте изменить фильтры</p>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" aria-labelledby="nlTitle">
+    <div class="container newsletter__inner">
+      <div class="newsletter__text">
+        <p class="newsletter__eyebrow">Оставайтесь в курсе</p>
+        <h2 id="nlTitle">Лучшие площадки<br><em>первыми</em></h2>
+        <p>Подпишитесь и получайте эксклюзивные предложения, новые локации и вдохновение для ваших событий.</p>
+      </div>
+      <form class="newsletter__form" id="newsletterForm" novalidate>
+        <div class="field">
+          <label for="nlEmail">Email</label>
+          <input type="email" id="nlEmail" name="email" placeholder="ваш@email.com">
+          <span class="field__error" id="nlEmailError" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn--outline">Подписаться</button>
+        <p class="newsletter__success" id="nlSuccess" style="display:none">✓ Вы подписаны на обновления</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo">Space<span>Share</span></span>
+      <p>© 2026 SpaceShare. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+</body>
+</html>

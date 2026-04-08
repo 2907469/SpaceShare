@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpaceShare — Аренда Пространств</title>
+
+<style>
+/* ══════════════════════════════════════════
+   SPACESHARE — LUXURY DARK NAVY + GOLD
+   ══════════════════════════════════════════ */
+:root {
+  --navy:      #0f1923;
+  --navy-mid:  #162030;
+  --navy-card: #192535;
+  --gold:      #c9a84c;
+  --gold-lt:   #e2c97e;
+  --gold-dim:  rgba(201,168,76,.15);
+  --cream:     #f5f0e8;
+  --muted:     rgba(245,240,232,.42);
+  --border:    rgba(201,168,76,.22);
+  --err:       #d9534f;
+  --ok:        #5cb85c;
+  --FD: 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+  --FB: 'Trebuchet MS','Gill Sans',Calibri,sans-serif;
+  --r: 10px; --rs: 6px;
+  --sh: 0 20px 60px rgba(0,0,0,.55);
+  --tr: .3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--FB);background:var(--navy);color:var(--cream);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;object-fit:cover}
+button,input,select,textarea{font-family:inherit;font-size:inherit;outline:none;border:none}
+button{cursor:pointer;background:none}
+textarea{resize:vertical}
+
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* ── HEADER ── */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(15,25,35,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.hdr-in{display:flex;align-items:center;height:70px;gap:32px}
+.logo{font-family:var(--FD);font-size:1.75rem;font-weight:600;letter-spacing:1px;flex-shrink:0}
+.logo span{color:var(--gold);font-style:italic}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:7px 18px;border-radius:100px;font-size:.8rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);transition:color var(--tr),border-color var(--tr),background var(--tr);border:1px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--border)}
+.nav a.on{color:var(--gold);border-color:var(--border);background:var(--gold-dim)}
+.burger{display:none;flex-direction:column;gap:5px;padding:4px;margin-left:auto}
+.burger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:var(--tr)}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1600&q=80') center/cover;animation:hzoom 16s ease-in-out infinite alternate}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,18,28,.94) 0%,rgba(10,18,28,.6) 55%,rgba(10,18,28,.22) 100%)}
+.hero-ov::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,18,28,.88) 0%,transparent 45%)}
+@keyframes hzoom{from{transform:scale(1.04)}to{transform:scale(1.13)}}
+.hero-ct{position:relative;z-index:1;max-width:660px;padding:130px 0 90px;animation:fadeUp 1s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.72rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:30px}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:36px;height:1px;background:var(--gold);opacity:.55}
+.hero h1{font-family:var(--FD);font-size:clamp(3.5rem,7vw,6.5rem);font-weight:300;line-height:1.02;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-sub{font-size:1rem;font-weight:300;color:rgba(245,240,232,.68);max-width:420px;margin-bottom:48px;line-height:1.85}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 32px;font-size:.8rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;border-radius:var(--rs);transition:all var(--tr);white-space:nowrap;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.4)}
+.btn-outline{border:1px solid var(--gold);color:var(--gold);background:transparent}
+.btn-outline:hover{background:var(--gold-dim);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(245,240,232,.22);color:var(--cream)}
+.btn-ghost:hover{border-color:rgba(245,240,232,.5)}
+.btn-full{width:100%}
+
+/* ── SEARCH BAR ── */
+.srch{background:var(--navy-mid);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px 0}
+.srch-title{font-family:var(--FD);font-size:1.05rem;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;text-align:center}
+.srch-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:end}
+
+/* ── FIELDS ── */
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld label{font-size:.7rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.fld input,.fld select,.fld textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--rs);padding:12px 16px;color:var(--cream);transition:border-color var(--tr),background var(--tr),box-shadow var(--tr);width:100%}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.05);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.fld input.bad,.fld select.bad{border-color:var(--err)}
+.ferr{font-size:.72rem;color:var(--err);min-height:16px}
+.fld input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.6) sepia(1) saturate(3) hue-rotate(5deg)}
+select option{background:var(--navy-mid)}
+
+/* ── FEATURES ── */
+.feats{background:var(--navy-mid);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 0}
+.feats-g{display:grid;grid-template-columns:repeat(3,1fr)}
+.feat{padding:36px 44px;border-right:1px solid var(--border);text-align:center}
+.feat:last-child{border-right:none}
+.feat-ico{font-size:2.4rem;margin-bottom:18px;filter:drop-shadow(0 0 10px rgba(201,168,76,.35))}
+.feat h3{font-family:var(--FD);font-size:1.4rem;font-weight:600;margin-bottom:12px;color:var(--gold-lt)}
+.feat p{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{text-align:center;margin-bottom:60px}
+.sec-eye{display:block;font-size:.7rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.sec-hdr h2{font-family:var(--FD);font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;line-height:1.12;letter-spacing:-.5px}
+.sec-hdr h2 em{font-style:italic;color:var(--gold)}
+.gold-line{width:56px;height:1px;background:var(--gold);margin:0 auto 24px}
+
+/* ── FILTERS ── */
+.filters{padding:64px 0 0}
+.filt-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filt-btn{padding:9px 22px;border-radius:100px;border:1px solid var(--border);color:var(--muted);font-size:.78rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:all var(--tr);cursor:pointer;background:none}
+.filt-btn:hover{border-color:var(--gold);color:var(--cream)}
+.filt-btn.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.sort-row{display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--muted);padding-bottom:8px}
+.sort-row select{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--rs);padding:7px 14px;color:var(--cream);font-size:.82rem}
+
+/* ── CATALOG ── */
+.catalog{padding:40px 0 100px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+.cat-empty{text-align:center;color:var(--muted);padding:80px 0;font-size:1.1rem}
+
+/* ── CARD ── */
+.card{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);animation:fadeUp .6s ease both}
+.card:hover{transform:translateY(-6px);box-shadow:var(--sh);border-color:rgba(201,168,76,.45)}
+.card-img{height:220px;position:relative;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .card-img img{transform:scale(1.08)}
+.card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,25,35,.65) 0%,transparent 50%)}
+.card-tag{position:absolute;top:14px;left:14px;background:rgba(15,25,35,.85);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:100px;padding:4px 14px;font-size:.7rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.card-badge{position:absolute;top:14px;right:14px;background:var(--gold);color:var(--navy);border-radius:100px;padding:4px 12px;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.card-body{padding:24px;flex:1;display:flex;flex-direction:column;gap:10px}
+.card-name{font-family:var(--FD);font-size:1.5rem;font-weight:600;line-height:1.2}
+.card-addr{font-size:.82rem;color:var(--muted)}
+.card-meta{display:flex;gap:18px;font-size:.82rem;color:var(--muted);margin-top:4px}
+.card-price{font-family:var(--FD);font-size:1.5rem;font-weight:600;color:var(--gold);margin-top:auto;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:baseline;gap:6px}
+.card-price small{font-size:.8rem;font-weight:400;color:var(--muted);font-family:var(--FB)}
+.card-foot{padding:0 24px 24px}
+.card-foot .btn{width:100%}
+
+/* ── PROMO ── */
+.promo{position:relative;overflow:hidden;padding:110px 0}
+.promo-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1400&q=80') center 35%/cover}
+.promo-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,18,28,.95) 0%,rgba(10,18,28,.65) 100%)}
+.promo-ct{position:relative;z-index:1;max-width:580px}
+.promo-ct h2{font-family:var(--FD);font-size:clamp(2.5rem,5vw,4.2rem);font-weight:300;line-height:1.08;margin-bottom:22px}
+.promo-ct h2 em{font-style:italic;color:var(--gold)}
+.promo-ct p{font-size:.95rem;color:rgba(245,240,232,.68);margin-bottom:38px;line-height:1.85}
+
+/* ── GALLERY ── */
+.gallery{padding:80px 0;background:var(--navy-mid);border-top:1px solid var(--border)}
+.gal-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px}
+.gal-item{overflow:hidden;border-radius:var(--rs);position:relative}
+.gal-item:first-child{grid-row:1/3}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal-item:hover img{transform:scale(1.06)}
+
+/* ── NEWSLETTER ── */
+.news{background:var(--navy-mid);border-top:1px solid var(--border);padding:80px 0}
+.news-in{display:flex;align-items:center;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.news-txt h2{font-family:var(--FD);font-size:2.5rem;font-weight:300;margin-bottom:12px;line-height:1.2}
+.news-txt h2 em{font-style:italic;color:var(--gold)}
+.news-txt p{font-size:.88rem;color:var(--muted)}
+.news-form{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.news-form .fld{min-width:280px}
+.news-ok{color:var(--ok);font-size:.88rem;display:none;align-self:center;width:100%;margin-top:4px}
+
+/* ── FOOTER ── */
+.ftr{background:#070d14;border-top:1px solid var(--border);padding:36px 0}
+.ftr-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
+.ftr-copy{font-size:.78rem;color:var(--muted);text-align:center}
+.ftr-links{display:flex;gap:20px;justify-content:flex-end}
+.ftr-links a{font-size:.78rem;color:var(--muted);transition:color var(--tr)}
+.ftr-links a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .feats-g{grid-template-columns:1fr}
+  .feat{border-right:none;border-bottom:1px solid var(--border)}
+  .feat:last-child{border-bottom:none}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item:first-child{grid-row:auto}
+  .ftr-in{grid-template-columns:1fr;text-align:center}
+  .ftr-links{justify-content:center}
+}
+@media(max-width:768px){
+  .nav{display:none}
+  .burger{display:flex}
+  .nav.open{display:flex;flex-direction:column;position:fixed;inset:70px 0 0 0;background:rgba(8,14,22,.98);padding:36px 24px;gap:8px;z-index:199}
+  .nav.open a{font-size:1.1rem;padding:14px 18px}
+  .hero-ct{padding:90px 0 60px}
+  .srch-row{grid-template-columns:1fr}
+  .news-in{flex-direction:column;align-items:flex-start}
+  .cat-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr;grid-template-rows:auto}
+}
+@media(max-width:480px){
+  .hero h1{font-size:3rem}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .news-form{flex-direction:column}
+  .news-form .fld{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="index.html" class="logo">Space<span>Share</span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="on">Каталог</a>
+      <a href="booking.html">Бронирование</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="wrap">
+    <div class="hero-ct">
+      <span class="eyebrow">Аренда пространств для событий</span>
+      <h1>Место для<br><em>особенных</em><br>событий</h1>
+      <p class="hero-sub">Лофты, конференц-залы, студии и открытые террасы — найдите идеальное помещение для любого мероприятия</p>
+      <div class="hero-cta">
+        <a href="#search" class="btn btn-gold">Найти пространство</a>
+        <a href="booking.html" class="btn btn-ghost">Забронировать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="srch" id="search">
+  <div class="wrap">
+    <p class="srch-title">— Найдите своё пространство —</p>
+    <form id="searchForm" novalidate>
+      <div class="srch-row">
+        <div class="fld">
+          <label for="city">Город</label>
+          <input type="text" id="city" placeholder="Минск, Москва…">
+          <span class="ferr" id="cityErr"></span>
+        </div>
+        <div class="fld">
+          <label for="date">Дата</label>
+          <input type="date" id="date">
+          <span class="ferr" id="dateErr"></span>
+        </div>
+        <div class="fld">
+          <label for="guests">Гостей</label>
+          <input type="number" id="guests" min="1" max="500" placeholder="50">
+          <span class="ferr" id="guestsErr"></span>
+        </div>
+        <button type="submit" class="btn btn-gold">Найти</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feats">
+  <div class="wrap">
+    <div class="feats-g">
+      <div class="feat">
+        <div class="feat-ico">🏛</div>
+        <h3>Уникальные пространства</h3>
+        <p>Каждая площадка — это история. Отбираем только локации с характером и атмосферой.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">✦</div>
+        <h3>Мгновенное бронирование</h3>
+        <p>Проверяйте доступность в реальном времени и бронируйте без лишних звонков.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🎯</div>
+        <h3>Поддержка 24/7</h3>
+        <p>Наша команда сопровождает вас от выбора площадки до финала мероприятия.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS + CATALOG -->
+<section class="filters">
+  <div class="wrap">
+    <div class="sec-hdr">
+      <span class="sec-eye">Наш каталог</span>
+      <h2>Все <em>пространства</em></h2>
+    </div>
+    <div class="filt-row">
+      <button class="filt-btn on" data-type="all">Все</button>
+      <button class="filt-btn" data-type="loft">Лофт</button>
+      <button class="filt-btn" data-type="conference">Конференц-зал</button>
+      <button class="filt-btn" data-type="studio">Студия</button>
+      <button class="filt-btn" data-type="outdoor">Открытое</button>
+    </div>
+    <div class="sort-row">
+      <span>Сортировать:</span>
+      <select id="sortSel">
+        <option value="price-asc">Цена ↑</option>
+        <option value="price-desc">Цена ↓</option>
+        <option value="capacity">По вместимости</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="catalog">
+  <div class="wrap">
+    <div class="cat-grid" id="grid"></div>
+    <p class="cat-empty" id="empty" style="display:none">Ничего не найдено. Измените фильтры.</p>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <div class="promo-bg"></div>
+  <div class="promo-ov"></div>
+  <div class="wrap">
+    <div class="promo-ct">
+      <div class="gold-line" style="margin:0 0 28px"></div>
+      <h2>Ваше событие<br>заслуживает<br><em>лучшего</em> места</h2>
+      <p>Более 50 уникальных пространств. Подберём идеальный вариант под любой бюджет и формат.</p>
+      <a href="booking.html" class="btn btn-outline">Начать поиск</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="sec-hdr">
+      <span class="sec-eye">Атмосфера</span>
+      <h2><em>Вдохновляющие</em> пространства</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80" alt="Лофт"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Конференц-зал"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Мероприятие"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" alt="Банкет"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Терраса"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news">
+  <div class="wrap news-in">
+    <div class="news-txt">
+      <h2>Лучшие предложения<br><em>первыми</em></h2>
+      <p>Подпишитесь и получайте эксклюзивные предложения, новые локации и вдохновение для ваших событий.</p>
+    </div>
+    <form class="news-form" id="nlForm" novalidate>
+      <div class="fld">
+        <label for="nlEmail">Email</label>
+        <input type="email" id="nlEmail" placeholder="ваш@email.com">
+        <span class="ferr" id="nlErr"></span>
+      </div>
+      <button type="submit" class="btn btn-outline" style="align-self:flex-end">Подписаться</button>
+      <p class="news-ok" id="nlOk">✓ Вы успешно подписаны!</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <span class="logo">Space<span>Share</span></span>
+    <p class="ftr-copy">© 2026 SpaceShare. Все права защищены.</p>
+    <nav class="ftr-links">
+      <a href="#">Условия</a>
+      <a href="#">Конфиденциальность</a>
+      <a href="#">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// ══ DATA ══════════════════════════════════════════════════════════
+const SPACES = [
+  { id:1, name:'Лофт «Кирпич»',         type:'loft',       addr:'Минск, ул. Фабричная, 22',       cap:80,  price:350, rating:4.9, badge:'Хит',    photo:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=700&q=80' },
+  { id:2, name:'Конференц-зал «Альфа»', type:'conference', addr:'Минск, пр. Независимости, 58',   cap:40,  price:180, rating:4.7, badge:null,      photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80' },
+  { id:3, name:'Фотостудия «Свет»',     type:'studio',     addr:'Минск, ул. Немига, 5',           cap:10,  price:120, rating:4.8, badge:'Новинка', photo:'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=700&q=80' },
+  { id:4, name:'Терраса «Небо»',        type:'outdoor',    addr:'Минск, ул. Зыбицкая, 10',        cap:120, price:280, rating:4.6, badge:null,      photo:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80' },
+  { id:5, name:'Арт-пространство «Холст»', type:'loft',    addr:'Минск, ул. Октябрьская, 16',    cap:60,  price:220, rating:4.5, badge:null,      photo:'https://images.unsplash.com/photo-1460317442991-0ec209397118?w=700&q=80' },
+  { id:6, name:'Зал «Панорама»',        type:'conference', addr:'Минск, пр. Победителей, 84',     cap:200, price:500, rating:4.9, badge:'VIP',     photo:'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=700&q=80' },
+];
+const TYPE_LABEL = {loft:'Лофт', conference:'Конференц-зал', studio:'Студия', outdoor:'Открытое'};
+
+// ══ CATALOG ═══════════════════════════════════════════════════════
+let curType = 'all', curSort = 'price-asc', guestFilter = null;
+
+function renderGrid() {
+  const grid  = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  let items = SPACES.filter(s => {
+    if (curType !== 'all' && s.type !== curType) return false;
+    if (guestFilter && s.cap < guestFilter) return false;
+    return true;
+  });
+  items.sort((a,b) =>
+    curSort === 'price-asc'  ? a.price - b.price :
+    curSort === 'price-desc' ? b.price - a.price :
+    b.cap - a.cap
+  );
+  if (!items.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = items.map((s,i) => `
+    <article class="card" style="animation-delay:${i*.08}s">
+      <div class="card-img">
+        <img src="${s.photo}" alt="${s.name}" loading="lazy">
+        <div class="card-ov"></div>
+        <span class="card-tag">${TYPE_LABEL[s.type]}</span>
+        ${s.badge ? `<span class="card-badge">${s.badge}</span>` : ''}
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">${s.name}</h3>
+        <p class="card-addr">📍 ${s.addr}</p>
+        <div class="card-meta"><span>👥 до ${s.cap} чел.</span><span>⭐ ${s.rating}</span></div>
+        <div class="card-price">${s.price} BYN <small>/ сутки</small></div>
+      </div>
+      <div class="card-foot">
+        <a href="booking.html?id=${s.id}" class="btn btn-outline">Забронировать</a>
+      </div>
+    </article>`).join('');
+}
+
+// Filter buttons
+document.querySelectorAll('.filt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filt-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curType = btn.dataset.type;
+    renderGrid();
+  });
+});
+document.getElementById('sortSel').addEventListener('change', e => { curSort = e.target.value; renderGrid(); });
+
+// ══ SEARCH FORM ════════════════════════════════════════════════════
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) }
+function notEmpty(v){ return typeof v==='string' && v.trim().length>0 }
+function isDateOk(v){ if(!v) return false; const d=new Date(v); const t=new Date(); t.setHours(0,0,0,0); return d>=t; }
+
+function setErr(inputId, errId, msg) {
+  const el = document.getElementById(inputId);
+  const er = document.getElementById(errId);
+  if (msg) { el && el.classList.add('bad'); er && (er.textContent=msg); }
+  else      { el && el.classList.remove('bad'); er && (er.textContent=''); }
+}
+
+document.getElementById('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const city   = document.getElementById('city').value;
+  const date   = document.getElementById('date').value;
+  const guests = document.getElementById('guests').value;
+  let ok = true;
+
+  setErr('city',  'cityErr',   !notEmpty(city)  ? 'Укажите город' : '');
+  setErr('date',  'dateErr',   !isDateOk(date)  ? 'Выберите дату не ранее сегодня' : '');
+  setErr('guests','guestsErr', guests && (guests<1||guests>500) ? 'Число от 1 до 500' : '');
+
+  if (!notEmpty(city) || !isDateOk(date)) ok = false;
+  if (!ok) return;
+
+  guestFilter = guests ? Number(guests) : null;
+  renderGrid();
+  document.getElementById('grid').scrollIntoView({behavior:'smooth'});
+});
+
+// ══ NEWSLETTER ═════════════════════════════════════════════════════
+document.getElementById('nlForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = document.getElementById('nlEmail').value;
+  if (!isEmail(val)) { setErr('nlEmail','nlErr','Введите корректный email'); return; }
+  setErr('nlEmail','nlErr','');
+  const ok = document.getElementById('nlOk');
+  ok.style.display = 'block';
+  document.getElementById('nlEmail').value = '';
+  setTimeout(() => ok.style.display='none', 4000);
+});
+
+// ══ BURGER ════════════════════════════════════════════════════════
+document.getElementById('burger').addEventListener('click', () => {
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('open');
+});
+
+// Set min date
+document.querySelectorAll('input[type="date"]').forEach(el => {
+  el.min = new Date().toISOString().slice(0,10);
+});
+
+// ══ INIT ══════════════════════════════════════════════════════════
+renderGrid();
+</script>
+</body>
+</html>
